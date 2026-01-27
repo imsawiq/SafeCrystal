@@ -5,6 +5,8 @@
 **Client-side** mod that protects you from risky End Crystal usage: it blocks End Crystal placement on obsidian/bedrock and also blocks crystal detonation (attack), if **valuable items** are detected nearby.
 
 > Everything is **client-only**: it works on any server without installing anything server-side.
+> Because it is not server-side, it **cannot guarantee 100% prevention** in every situation.
+> The mod is primarily meant for **SMP/server play** to avoid accidentally blowing up your resources near valuables.
 
 ### ✨ Features
 - **Crystal placement protection**: blocks placing End Crystals on **obsidian/bedrock** if valuables are within a configurable radius.
@@ -19,12 +21,11 @@
 - **ModMenu** — optional (for opening the config screen).
 
 ### ⚠ Notes
-- The mod only blocks placement on **obsidian/bedrock** (intentional).
 - Protection triggers when valuables are found near the placement/detonation position.
-- Some UI icon rendering may be limited in main menu on modded setups (safety workaround for compatibility).
+- This is a client-only safety layer and **not a server-side guarantee**.
 
 ### 🔗 Links
-- **Modrinth**: https://modrinth.com/mod/safecrystal
+- **Modrinth**: https://modrinth.com/mod/safecrystals
 - **GitHub**: https://github.com/imsawiq/SafeCrystal
 - **Issues**: https://github.com/imsawiq/SafeCrystal/issues
 
@@ -35,6 +36,8 @@
 **Клиентский** мод, который защищает от “случайных” кристаллов: он блокирует постановку Энд‑кристаллов на обсидиан/бедрок и блокирует взрыв (атаку) кристалла, если рядом есть **ценные предметы**.
 
 > Всё работает **только на клиенте**: мод будет работать на любых серверах без установки на сервер.
+> Так как это не серверная защита, мод **не гарантирует 100% блокировку** во всех ситуациях.
+> Мод в первую очередь создан для **SMP/серверов**, чтобы случайно не бахать ресы рядом с ценностями.
 
 ### ✨ Особенности
 - **Защита постановки**: блокирует постановку кристалла на **обсидиан/бедрок**, если рядом есть ценности в заданном радиусе.
@@ -49,11 +52,10 @@
 - **ModMenu** — опционально (для открытия настроек из списка модов).
 
 ### ⚠ Примечания
-- Блок постановки действует только для **обсидиана/бедрока** (так задумано).
 - Срабатывание идёт по ценным предметам рядом с точкой постановки/взрыва.
-- В некоторых сборках в главном меню иконки предметов могут ограничиваться (обход для совместимости).
+- Это клиентская защита и **не является серверной гарантией**.
 
 ### 🔗 Ссылки
-- **Modrinth**: https://modrinth.com/mod/safecrystal
+- **Modrinth**: https://modrinth.com/mod/safecrystals
 - **GitHub**: https://github.com/imsawiq/SafeCrystal
 - **Issues**: https://github.com/imsawiq/SafeCrystal/issues
