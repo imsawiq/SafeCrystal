@@ -15,7 +15,6 @@ import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
 import org.sawiq.SafeCrystalConfig;
 import org.sawiq.SafeCrystalConfigManager;
-
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -57,6 +56,8 @@ public class SafeCrystalConfigScreen extends Screen {
     private Set<String> selectedIds;
 
     private final Set<Identifier> noWorldIconBlacklist = new HashSet<>();
+
+    private boolean backgroundRenderedThisFrame = false;
 
     public SafeCrystalConfigScreen(Screen parent) {
         super(Text.translatable("screen.safecrystal.title"));
@@ -338,7 +339,7 @@ public class SafeCrystalConfigScreen extends Screen {
         @Override
         public void render(DrawContext context, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean hovered, float tickDelta) {
             boolean selected = id != null && selectedList != null && selectedList.selectedUiIds.contains(id.toString());
-            int color = selected ? 0x55FF55 : 0xFFFFFF;
+            int color = selected ? 0xFF55FF55 : 0xFFFFFFFF;
 
             int rowLeft = selectedList.getRowLeft();
             int rowRight = rowLeft + selectedList.getRowWidth();
@@ -369,13 +370,14 @@ public class SafeCrystalConfigScreen extends Screen {
             context.drawTextWithShadow(textRenderer, item.getName(), x + 26, y + 6, color);
 
             if (id != null) {
-                context.drawTextWithShadow(textRenderer, Text.literal(id.toString()), x + 26, y + 16, 0x808080);
+                context.drawTextWithShadow(textRenderer, Text.literal(id.toString()), x + 26, y + 16, 0xFF808080);
             }
         }
     }
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+        this.backgroundRenderedThisFrame = false;
         this.renderBackground(context, mouseX, mouseY, delta);
 
         int panelY1 = listTop - 2;
@@ -387,16 +389,28 @@ public class SafeCrystalConfigScreen extends Screen {
         super.render(context, mouseX, mouseY, delta);
 
         if (search != null && search.getText().isEmpty()) {
-            int color = 0x808080;
+            int color = 0xFF808080;
             context.drawTextWithShadow(this.textRenderer, Text.translatable("screen.safecrystal.search_hint"), search.getX() + 4, search.getY() + 6, color);
         }
 
-        context.drawCenteredTextWithShadow(this.textRenderer, this.title, this.width / 2, 10, 0xFFFFFF);
-        context.drawCenteredTextWithShadow(this.textRenderer, Text.translatable("screen.safecrystal.multiselect_hint"), this.width / 2, 22, 0xA0A0A0);
+        context.drawCenteredTextWithShadow(this.textRenderer, this.title, this.width / 2, 10, 0xFFFFFFFF);
+        context.drawCenteredTextWithShadow(this.textRenderer, Text.translatable("screen.safecrystal.multiselect_hint"), this.width / 2, 22, 0xFFA0A0A0);
 
-        context.drawTextWithShadow(this.textRenderer, Text.translatable("screen.safecrystal.selected", selectedIds.size()), leftListX, listTop - 12, 0xFFFFFF);
+        context.drawTextWithShadow(this.textRenderer, Text.translatable("screen.safecrystal.selected", selectedIds.size()), leftListX, listTop - 12, 0xFFFFFFFF);
         int allHeaderY = search == null ? (listTop - 12) : (search.getY() - 12);
-        context.drawTextWithShadow(this.textRenderer, Text.translatable("screen.safecrystal.all_items"), rightListX, allHeaderY, 0xFFFFFF);
+        context.drawTextWithShadow(this.textRenderer, Text.translatable("screen.safecrystal.all_items"), rightListX, allHeaderY, 0xFFFFFFFF);
+    }
+
+    @Override
+    public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
+        if (this.backgroundRenderedThisFrame) {
+            return;
+        }
+        this.backgroundRenderedThisFrame = true;
+        try {
+            super.renderBackground(context, mouseX, mouseY, delta);
+        } catch (IllegalStateException ignored) {
+        }
     }
 
     private void refreshLists() {
@@ -601,7 +615,7 @@ public class SafeCrystalConfigScreen extends Screen {
         @Override
         public void render(DrawContext context, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean hovered, float tickDelta) {
             boolean selected = id != null && allItemsList != null && allItemsList.selectedUiIds.contains(id.toString());
-            int color = selected ? 0x55FF55 : 0xFFFFFF;
+            int color = selected ? 0xFF55FF55 : 0xFFFFFFFF;
 
             int rowLeft = allItemsList.getRowLeft();
             int rowRight = rowLeft + allItemsList.getRowWidth();
@@ -632,7 +646,7 @@ public class SafeCrystalConfigScreen extends Screen {
             context.drawTextWithShadow(textRenderer, item.getName(), rowLeft + 26, y + 6, color);
 
             if (id != null) {
-                context.drawTextWithShadow(textRenderer, Text.literal(id.toString()), rowLeft + 26, y + 16, 0x808080);
+                context.drawTextWithShadow(textRenderer, Text.literal(id.toString()), rowLeft + 26, y + 16, 0xFF808080);
             }
         }
     }
