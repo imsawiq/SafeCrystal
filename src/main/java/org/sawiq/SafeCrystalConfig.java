@@ -3,6 +3,8 @@ package org.sawiq;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
 import net.minecraft.registry.Registries;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
 
 import java.util.Collections;
@@ -37,7 +39,16 @@ public class SafeCrystalConfig {
             if (id == null) {
                 continue;
             }
-            Item item = Registries.ITEM.get(id);
+            Item item = Items.AIR;
+            try {
+                item = Registries.ITEM.get(id);
+            } catch (Throwable ignored) {
+                try {
+                    item = Registries.ITEM.get(RegistryKey.of(RegistryKeys.ITEM, id));
+                } catch (Throwable ignored2) {
+                    item = Items.AIR;
+                }
+            }
             if (item != Items.AIR) {
                 set.add(item);
             }
