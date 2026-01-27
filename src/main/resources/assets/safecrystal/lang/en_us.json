@@ -1,0 +1,25 @@
+{
+  "category.safecrystal": "SafeCrystal",
+
+  "key.safecrystal.toggle": "Toggle SafeCrystal",
+
+  "message.safecrystal.enabled": "SafeCrystal: enabled",
+  "message.safecrystal.disabled": "SafeCrystal: disabled",
+  "message.safecrystal.blocked": "Crystal placement blocked: valuables nearby",
+
+  "screen.safecrystal.title": "SafeCrystal",
+  "screen.safecrystal.search": "Search",
+  "screen.safecrystal.search_hint": "item name...",
+  "screen.safecrystal.done": "Done",
+  "screen.safecrystal.cancel": "Cancel",
+  "screen.safecrystal.enabled": "Enabled: ON",
+  "screen.safecrystal.disabled": "Enabled: OFF",
+  "screen.safecrystal.radius": "Radius: %s",
+  "screen.safecrystal.multiselect_hint": "Tip: Ctrl = multi-select, Shift = range",
+  "screen.safecrystal.selected": "Selected: %s",
+  "screen.safecrystal.all_items": "All items",
+  "screen.safecrystal.btn.add": "Add selected item",
+  "screen.safecrystal.btn.remove": "Remove selected item",
+  "screen.safecrystal.btn.add_filtered": "Add all filtered",
+  "screen.safecrystal.btn.remove_all": "Remove all"
+}

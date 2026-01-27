@@ -1,0 +1,25 @@
+{
+  "category.safecrystal": "SafeCrystal",
+
+  "key.safecrystal.toggle": "Включить/выключить SafeCrystal",
+
+  "message.safecrystal.enabled": "SafeCrystal: включён",
+  "message.safecrystal.disabled": "SafeCrystal: выключен",
+  "message.safecrystal.blocked": "Постановка кристалла отменена: рядом ценные предметы",
+
+  "screen.safecrystal.title": "SafeCrystal",
+  "screen.safecrystal.search": "Поиск",
+  "screen.safecrystal.search_hint": "название предмета...",
+  "screen.safecrystal.done": "Готово",
+  "screen.safecrystal.cancel": "Отмена",
+  "screen.safecrystal.enabled": "Включено: ДА",
+  "screen.safecrystal.disabled": "Включено: НЕТ",
+  "screen.safecrystal.radius": "Радиус: %s",
+  "screen.safecrystal.multiselect_hint": "Подсказка: Ctrl = мультивыбор, Shift = диапазон",
+  "screen.safecrystal.selected": "Выбрано: %s",
+  "screen.safecrystal.all_items": "Все предметы",
+  "screen.safecrystal.btn.add": "Добавить выбранный предмет",
+  "screen.safecrystal.btn.remove": "Убрать выбранный предмет",
+  "screen.safecrystal.btn.add_filtered": "Добавить всё найденное",
+  "screen.safecrystal.btn.remove_all": "Убрать всё"
+}
