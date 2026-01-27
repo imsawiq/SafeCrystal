@@ -33,6 +33,9 @@ public final class SafeCrystalLogic {
     private static final Map<UUID, Long> seenItemEntities = new HashMap<>();
     private static final List<RecentDrop> recentDrops = new ArrayList<>();
 
+    private static World lastClientWorld = null;
+    private static long clientTickCounter = 0;
+
     private static final class RecentDeath {
         final BlockPos pos;
         final long expiresAt;
@@ -58,12 +61,22 @@ public final class SafeCrystalLogic {
             return;
         }
 
-        long now = client.world.getTime();
+        World world = client.world;
+        if (world != lastClientWorld) {
+            lastClientWorld = world;
+            clientTickCounter = 0;
+            lastAlive.clear();
+            recentDeaths.clear();
+            seenItemEntities.clear();
+            recentDrops.clear();
+        }
+
+        long now = ++clientTickCounter;
         recentDeaths.removeIf(d -> d.expiresAt <= now);
         recentDrops.removeIf(d -> d.expiresAt <= now);
         seenItemEntities.entrySet().removeIf(e -> e.getValue() + RECENT_DROP_TICKS <= now);
 
-        for (PlayerEntity p : client.world.getPlayers()) {
+        for (PlayerEntity p : world.getPlayers()) {
             if (p == null) {
                 continue;
             }
@@ -89,7 +102,7 @@ public final class SafeCrystalLogic {
         }
 
         Box scanBox = client.player.getBoundingBox().expand(radius + 32);
-        List<ItemEntity> entities = client.world.getEntitiesByClass(ItemEntity.class, scanBox, e -> {
+        List<ItemEntity> entities = world.getEntitiesByClass(ItemEntity.class, scanBox, e -> {
             Item item = e.getStack().getItem();
             return item != Items.AIR && config.isValuableItem(item);
         });
@@ -117,7 +130,7 @@ public final class SafeCrystalLogic {
 
         MinecraftClient client = MinecraftClient.getInstance();
         if (client != null && client.world != null && client.world == world) {
-            long now = client.world.getTime();
+            long now = clientTickCounter;
             double r = radius + DEATH_PROTECTION_EXTRA_RADIUS;
             double r2 = r * r;
             for (RecentDeath d : recentDeaths) {

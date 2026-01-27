@@ -1,6 +1,7 @@
 package org.sawiq.gui;
 
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.tooltip.Tooltip;
@@ -15,6 +16,7 @@ import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
 import org.sawiq.SafeCrystalConfig;
 import org.sawiq.SafeCrystalConfigManager;
+import org.lwjgl.glfw.GLFW;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -58,6 +60,26 @@ public class SafeCrystalConfigScreen extends Screen {
     private final Set<Identifier> noWorldIconBlacklist = new HashSet<>();
 
     private boolean backgroundRenderedThisFrame = false;
+
+    private static boolean isShiftDown() {
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client == null || client.getWindow() == null) {
+            return false;
+        }
+        long h = client.getWindow().getHandle();
+        return org.lwjgl.glfw.GLFW.glfwGetKey(h, GLFW.GLFW_KEY_LEFT_SHIFT) == GLFW.GLFW_PRESS
+                || org.lwjgl.glfw.GLFW.glfwGetKey(h, GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
+    }
+
+    private static boolean isControlDown() {
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client == null || client.getWindow() == null) {
+            return false;
+        }
+        long h = client.getWindow().getHandle();
+        return org.lwjgl.glfw.GLFW.glfwGetKey(h, GLFW.GLFW_KEY_LEFT_CONTROL) == GLFW.GLFW_PRESS
+                || org.lwjgl.glfw.GLFW.glfwGetKey(h, GLFW.GLFW_KEY_RIGHT_CONTROL) == GLFW.GLFW_PRESS;
+    }
 
     public SafeCrystalConfigScreen(Screen parent) {
         super(Text.translatable("screen.safecrystal.title"));
@@ -270,7 +292,7 @@ public class SafeCrystalConfigScreen extends Screen {
             if (id == null) {
                 return;
             }
-            if (SafeCrystalConfigScreen.hasShiftDown() && lastSelectedIndex >= 0) {
+            if (isShiftDown() && lastSelectedIndex >= 0) {
                 int a = Math.min(lastSelectedIndex, index);
                 int b = Math.max(lastSelectedIndex, index);
                 selectedUiIds.clear();
@@ -280,7 +302,7 @@ public class SafeCrystalConfigScreen extends Screen {
                 return;
             }
 
-            if (SafeCrystalConfigScreen.hasControlDown()) {
+            if (isControlDown()) {
                 if (selectedUiIds.contains(id)) {
                     selectedUiIds.remove(id);
                 } else {
@@ -326,7 +348,10 @@ public class SafeCrystalConfigScreen extends Screen {
         }
 
         @Override
-        public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        public boolean mouseClicked(Click click, boolean doubled) {
+            if (click.button() != 0) {
+                return false;
+            }
             if (id == null || selectedList == null) {
                 return false;
             }
@@ -337,7 +362,11 @@ public class SafeCrystalConfigScreen extends Screen {
         }
 
         @Override
-        public void render(DrawContext context, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+        public void render(DrawContext context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+            int entryHeight = this.getHeight();
+            int y = this.getY();
+            int x = selectedList == null ? this.getX() : selectedList.getRowLeft();
+
             boolean selected = id != null && selectedList != null && selectedList.selectedUiIds.contains(id.toString());
             int color = selected ? 0xFF55FF55 : 0xFFFFFFFF;
 
@@ -345,7 +374,7 @@ public class SafeCrystalConfigScreen extends Screen {
             int rowRight = rowLeft + selectedList.getRowWidth();
 
             int y1 = y;
-            int y2 = y + entryHeight + 4;
+            int y2 = y + entryHeight + 2;
 
             if (hovered) {
                 context.fill(rowLeft, y1, rowRight, y2, 0x22000000);
@@ -546,7 +575,7 @@ public class SafeCrystalConfigScreen extends Screen {
             if (id == null) {
                 return;
             }
-            if (SafeCrystalConfigScreen.hasShiftDown() && lastSelectedIndex >= 0) {
+            if (isShiftDown() && lastSelectedIndex >= 0) {
                 int a = Math.min(lastSelectedIndex, index);
                 int b = Math.max(lastSelectedIndex, index);
                 selectedUiIds.clear();
@@ -556,7 +585,7 @@ public class SafeCrystalConfigScreen extends Screen {
                 return;
             }
 
-            if (SafeCrystalConfigScreen.hasControlDown()) {
+            if (isControlDown()) {
                 if (selectedUiIds.contains(id)) {
                     selectedUiIds.remove(id);
                 } else {
@@ -602,7 +631,10 @@ public class SafeCrystalConfigScreen extends Screen {
         }
 
         @Override
-        public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        public boolean mouseClicked(Click click, boolean doubled) {
+            if (click.button() != 0) {
+                return false;
+            }
             if (id == null || allItemsList == null) {
                 return false;
             }
@@ -613,7 +645,9 @@ public class SafeCrystalConfigScreen extends Screen {
         }
 
         @Override
-        public void render(DrawContext context, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+        public void render(DrawContext context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+            int entryHeight = this.getHeight();
+            int y = this.getY();
             boolean selected = id != null && allItemsList != null && allItemsList.selectedUiIds.contains(id.toString());
             int color = selected ? 0xFF55FF55 : 0xFFFFFFFF;
 
@@ -621,7 +655,7 @@ public class SafeCrystalConfigScreen extends Screen {
             int rowRight = rowLeft + allItemsList.getRowWidth();
 
             int y1 = y;
-            int y2 = y + entryHeight + 5;
+            int y2 = y + entryHeight + 3;
 
             if (hovered) {
                 context.fill(rowLeft, y1, rowRight, y2, 0x22000000);

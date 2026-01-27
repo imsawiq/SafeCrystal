@@ -1,6 +1,7 @@
 package org.sawiq.gui;
 
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
@@ -98,7 +99,7 @@ public class SafeCrystalValuablesScreen extends Screen {
 
         super.render(context, mouseX, mouseY, delta);
 
-        context.drawCenteredTextWithShadow(this.textRenderer, this.title, this.width / 2, 10, 0xFFFFFF);
+        context.drawCenteredTextWithShadow(this.textRenderer, this.title, this.width / 2, 10, 0xFFFFFFFF);
     }
 
     private class ItemListWidget extends ElementListWidget<ItemEntry> {
@@ -187,7 +188,10 @@ public class SafeCrystalValuablesScreen extends Screen {
         }
 
         @Override
-        public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        public boolean mouseClicked(Click click, boolean doubled) {
+            if (click.button() != 0) {
+                return false;
+            }
             if (id == null) {
                 return false;
             }
@@ -204,9 +208,14 @@ public class SafeCrystalValuablesScreen extends Screen {
         }
 
         @Override
-        public void render(DrawContext context, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+        public void render(DrawContext context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+            int x = this.getX();
+            int y = this.getY();
+            int entryWidth = this.getWidth();
+            int entryHeight = this.getHeight();
+
             boolean selected = id != null && selectedIds.contains(id.toString());
-            int color = selected ? 0x55FF55 : 0xFFFFFF;
+            int color = selected ? 0xFF55FF55 : 0xFFFFFFFF;
 
             if (hovered) {
                 context.fill(x, y, x + entryWidth, y + entryHeight, 0x22000000);
@@ -219,7 +228,7 @@ public class SafeCrystalValuablesScreen extends Screen {
             context.drawTextWithShadow(textRenderer, item.getName(), x + 26, y + 6, color);
 
             if (id != null) {
-                context.drawTextWithShadow(textRenderer, Text.literal(id.toString()), x + 26, y + 16, 0x808080);
+                context.drawTextWithShadow(textRenderer, Text.literal(id.toString()), x + 26, y + 16, 0xFF808080);
             }
         }
     }

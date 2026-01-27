@@ -16,6 +16,7 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
 import org.sawiq.SafeCrystalLogic;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -28,9 +29,11 @@ public class ClientPlayerInteractionManagerMixin {
 
     @Inject(method = "interactBlock", at = @At("HEAD"), cancellable = true)
     private void safecrystal$interactBlock(ClientPlayerEntity player, Hand hand, BlockHitResult hitResult, CallbackInfoReturnable<ActionResult> cir) {
-        if (player == null || player.getWorld() == null) {
+        if (player == null || player.getEntityWorld() == null) {
             return;
         }
+
+        World world = player.getEntityWorld();
 
         ItemStack stack = player.getStackInHand(hand);
         if (stack == null || stack.getItem() != Items.END_CRYSTAL) {
@@ -38,13 +41,13 @@ public class ClientPlayerInteractionManagerMixin {
         }
 
         BlockPos pos = hitResult.getBlockPos();
-        BlockState state = player.getWorld().getBlockState(pos);
+        BlockState state = world.getBlockState(pos);
         Block block = state.getBlock();
         if (block != Blocks.OBSIDIAN && block != Blocks.BEDROCK) {
             return;
         }
 
-        if (SafeCrystalLogic.shouldBlockCrystalPlacement(player.getWorld(), pos)) {
+        if (SafeCrystalLogic.shouldBlockCrystalPlacement(world, pos)) {
             MinecraftClient client = MinecraftClient.getInstance();
             if (client != null && client.player != null) {
                 client.player.sendMessage(net.minecraft.text.Text.translatable("message.safecrystal.blocked").formatted(Formatting.GOLD), true);
@@ -58,12 +61,13 @@ public class ClientPlayerInteractionManagerMixin {
         if (!(target instanceof EndCrystalEntity)) {
             return;
         }
-        if (player == null || player.getWorld() == null) {
+        if (player == null || player.getEntityWorld() == null) {
             return;
         }
 
-        BlockPos pos = BlockPos.ofFloored(target.getPos());
-        if (SafeCrystalLogic.shouldBlockCrystalPlacement(player.getWorld(), pos)) {
+        World world = player.getEntityWorld();
+        BlockPos pos = target.getBlockPos();
+        if (SafeCrystalLogic.shouldBlockCrystalPlacement(world, pos)) {
             MinecraftClient client = MinecraftClient.getInstance();
             if (client != null && client.player != null) {
                 client.player.sendMessage(net.minecraft.text.Text.translatable("message.safecrystal.blocked").formatted(Formatting.GOLD), true);
