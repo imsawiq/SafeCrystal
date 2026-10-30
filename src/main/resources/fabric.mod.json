@@ -3,7 +3,7 @@
   "id": "safecrystal",
   "version": "${version}",
   "name": "SafeCrystal",
-  "description": "A client mod that prevents end crystal from exploding next to valuable items.",
+  "description": "A client mod that stops end crystals from being placed or detonated next to valuable items.",
   "authors": [
     "sawiq_"
   ],
@@ -16,23 +16,21 @@
   "icon": "assets/safecrystal/icon.png",
   "environment": "client",
   "entrypoints": {
-    "main": [
-      "org.sawiq.SafeCrystal"
-    ],
     "client": [
-      "org.sawiq.SafeCrystalClient"
+      "org.sawiq.safecrystal.SafeCrystalClient"
     ],
     "modmenu": [
-      "org.sawiq.compat.SafeCrystalModMenu"
+      "org.sawiq.safecrystal.SafeCrystalModMenu"
     ]
   },
   "mixins": [
     "safecrystal.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=${loader_version}",
+    "fabricloader": ">=${loader}",
     "fabric-api": "*",
-    "minecraft": ">=1.21.9 <=1.21.11"
+    "minecraft": "${minecraft}",
+    "java": ">=${java}"
   },
   "suggests": {
     "modmenu": "*"

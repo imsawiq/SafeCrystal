@@ -12,13 +12,15 @@
 - **Crystal placement protection**: blocks placing End Crystals on **obsidian/bedrock** if valuables are within a configurable radius.
 - **Crystal detonation protection**: blocks attacking/detonating already placed End Crystals if valuables are nearby.
 - **Valuables list**: pick your valuable items in a **two-panel** GUI with search and multi-select.
-- **Multi-select support**: `Ctrl` = multi-select, `Shift` = range selection.
+- **Multi-select support**: `Ctrl` = multi-select, `Shift` = range selection, double click moves an item between lists.
 - **Toggle keybind**: quickly enable/disable the mod (status shown in the action bar).
 - **Configurable radius**: set how far to scan for valuables (default 10 blocks).
 
 ### 📦 Dependencies
 - **Fabric API** — required.
 - **ModMenu** — optional (for opening the config screen).
+
+**Supported versions**: Minecraft 1.21 - 26.3 (one jar per version range).
 
 ### ⚠ Notes
 - Protection triggers when valuables are found near the placement/detonation position.
@@ -43,13 +45,15 @@
 - **Защита постановки**: блокирует постановку кристалла на **обсидиан/бедрок**, если рядом есть ценности в заданном радиусе.
 - **Защита от взрыва**: блокирует атаку/взрыв уже поставленного кристалла, если рядом есть ценности.
 - **Список ценностей**: выбор предметов через **двухпанельный** конфиг с поиском.
-- **Мультивыбор**: `Ctrl` — выделять несколько, `Shift` — выделить диапазон.
+- **Мультивыбор**: `Ctrl` — выделять несколько, `Shift` — выделить диапазон, двойной клик переносит предмет между списками.
 - **Хоткей включить/выключить**: быстрый тумблер, статус в action bar.
 - **Настраиваемый радиус**: как далеко искать ценности (по умолчанию 10 блоков).
 
 ### 📦 Зависимости
 - **Fabric API** — обязательно.
 - **ModMenu** — опционально (для открытия настроек из списка модов).
+
+**Поддерживаемые версии**: Minecraft 1.21 - 26.3 (отдельный jar на каждый диапазон версий).
 
 ### ⚠ Примечания
 - Срабатывание идёт по ценным предметам рядом с точкой постановки/взрыва.
