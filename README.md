@@ -20,7 +20,7 @@
 - **Fabric API** — required.
 - **ModMenu** — optional (for opening the config screen).
 
-**Supported versions**: Minecraft 1.21 - 26.3 (one jar per version range).
+**Supported versions**: Minecraft 1.21 - 26.4 (one jar per version range).
 
 ### ⚠ Notes
 - Protection triggers when valuables are found near the placement/detonation position.
@@ -53,7 +53,7 @@
 - **Fabric API** — обязательно.
 - **ModMenu** — опционально (для открытия настроек из списка модов).
 
-**Поддерживаемые версии**: Minecraft 1.21 - 26.3 (отдельный jar на каждый диапазон версий).
+**Поддерживаемые версии**: Minecraft 1.21 - 26.4 (отдельный jar на каждый диапазон версий).
 
 ### ⚠ Примечания
 - Срабатывание идёт по ценным предметам рядом с точкой постановки/взрыва.
